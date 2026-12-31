@@ -1,0 +1,211 @@
+# Managed by mac-setup. This file is a link into the repo, so edits show up in
+# `git diff` there. The repo is public: secrets and anything personal belong in
+# ~/.zshrc.local, which is loaded last and never committed.
+
+# Homebrew (also in .zprofile; repeated for shells that are not login shells)
+if [[ -z "$HOMEBREW_PREFIX" ]]; then
+  if [[ -x /opt/homebrew/bin/brew ]]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+  elif [[ -x /usr/local/bin/brew ]]; then
+    eval "$(/usr/local/bin/brew shellenv)"
+  fi
+fi
+
+# >>> ghost-complete initialize >>>
+if [[ -f "$HOME/.config/ghost-complete/shell/init.zsh" ]]; then
+  builtin source "$HOME/.config/ghost-complete/shell/init.zsh"
+fi
+# <<< ghost-complete initialize <<<
+
+# Add a folder to the front of PATH, but only if it exists
+_path_prepend() { [[ -d "$1" ]] && export PATH="$1:$PATH"; return 0 }
+
+# Disable security check warnings for insecure completion directories automatically
+ZSH_DISABLE_COMPFIX=true
+
+# Path to your oh-my-zsh installation.
+export ZSH="$HOME/.oh-my-zsh"
+
+ZSH_THEME="gianu"
+
+# NVM Setup
+export NVM_DIR="$HOME/.nvm"
+[ -s "$HOMEBREW_PREFIX/opt/nvm/nvm.sh" ] && \. "$HOMEBREW_PREFIX/opt/nvm/nvm.sh"  # This loads nvm
+[ -s "$HOMEBREW_PREFIX/opt/nvm/etc/bash_completion.d/nvm" ] && \. "$HOMEBREW_PREFIX/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
+
+# Which plugins would you like to load?
+plugins=(
+    git
+    zsh-autosuggestions
+    sublime
+    chucknorris
+    zsh-syntax-highlighting
+    nvm
+    npm
+    yarn
+    ruby
+    bundler
+    gem
+    rvm
+    rust
+    golang
+    docker
+    docker-compose
+    kubectl
+    minikube
+    helm
+    mix
+    rebar
+    redis-cli
+    python
+    pip
+    pipenv
+    virtualenv
+    gcloud
+)
+
+# Load Oh My Zsh (This handles compinit initialization safely)
+[[ -f "$ZSH/oh-my-zsh.sh" ]] && source "$ZSH/oh-my-zsh.sh"
+
+export HOMEBREW_NO_ANALYTICS=1
+
+# Homebrew Autocompletions (Loaded after compinit)
+if type brew &>/dev/null; then
+    FPATH="$HOMEBREW_PREFIX/share/zsh/site-functions:$FPATH"
+fi
+
+# Ngrok Completions
+if command -v ngrok &>/dev/null && (( $+functions[compdef] )); then
+    eval "$(ngrok completion)"
+fi
+
+# Kubectl Completions
+if command -v kubectl &>/dev/null && (( $+functions[compdef] )); then
+    source <(kubectl completion zsh)
+fi
+
+# Kube-PS1 For Prompt
+if [[ -f "$HOMEBREW_PREFIX/opt/kube-ps1/share/kube-ps1.sh" ]]; then
+    source "$HOMEBREW_PREFIX/opt/kube-ps1/share/kube-ps1.sh"
+    PROMPT=$PROMPT'$(kube_ps1) '
+fi
+
+# Add virtualenv name to the prompt
+if (( $+functions[virtualenv_prompt_info] )); then
+    PROMPT='%{$fg[green]%}$(virtualenv_prompt_info)%{$reset_color%}% '$PROMPT
+fi
+
+# Aliases
+alias zshconfig="zed ~/.zshrc"
+alias ohmyzsh="zed ~/.oh-my-zsh"
+alias brewup="brew update -v && brew upgrade -v"
+alias gcrdocker="gcloud auth print-access-token | docker login -u oauth2accesstoken --password-stdin https://gcr.io"
+alias gosopt='fieldalignment -fix $(go list ./...)'
+alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
+
+# Start every terminal session with a cow thinking about a Chuck Norris Joke
+if (( $+aliases[chuck_cow] && $+commands[fortune] && $+commands[cowthink] )); then
+    eval chuck_cow
+fi
+
+# PATH Exports & Environment Variables
+_path_prepend "$HOMEBREW_PREFIX/opt/python/libexec/bin"
+
+export PYENV_ROOT="$HOME/.pyenv"
+_path_prepend "$PYENV_ROOT/bin"
+
+# Add Python user base to the path
+command -v python &>/dev/null && export PATH="$PATH:$(python -m site --user-base)/bin"
+
+# Ensure pip requires a virtualenv
+export PIP_REQUIRE_VIRTUALENV=true
+
+# Global pip will let pip install global packages if necessary
+pipglobal() {
+    PIP_REQUIRE_VIRTUALENV="" pip "$@"
+}
+
+# Language and Tool PATHs
+export PATH="$HOME/.cargo/bin:$PATH"
+export GOPATH="$HOME/go"
+export GO111MODULE=on
+export PATH="$GOPATH/bin:$PATH"
+_path_prepend "$HOMEBREW_PREFIX/opt/mysql-client/bin"
+_path_prepend "$HOME/.linkerd2/bin"
+_path_prepend "$HOMEBREW_PREFIX/opt/libpq/bin"
+_path_prepend "$HOMEBREW_PREFIX/opt/openjdk/bin"
+JAVA_HOME="$(/usr/libexec/java_home 2>/dev/null)" && export JAVA_HOME || unset JAVA_HOME
+export CODEPATH="$HOME/dev"
+export HOMEBREW_NO_AUTO_UPDATE=1
+export GPG_TTY=$(tty)
+
+export ANDROID_HOME=$HOME/Library/Android/sdk
+export PATH=$PATH:$ANDROID_HOME/emulator
+export PATH=$PATH:$ANDROID_HOME/platform-tools
+
+# Tools that follow XDG keep their config here (~/.config/nvim, ~/.config/gh, ...).
+# install.sh relies on this too.
+export XDG_CONFIG_HOME="$HOME/.config"
+
+# Terraform Autocompletions (uses Zsh's built-in bashcompinit)
+autoload -U +X bashcompinit && bashcompinit
+
+_path_prepend "$HOMEBREW_PREFIX/opt/postgresql@15/bin"
+
+# Kube
+export KUBECONFIG=`pwd`/kubeconfig
+
+# Ruby
+_path_prepend "$HOMEBREW_PREFIX/opt/ruby/bin"
+
+# Pkl
+_path_prepend "$HOME/pkl/bin"
+
+# Bun
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+
+export DOCKER_HOST="unix://$HOME/.orbstack/run/docker.sock"
+
+if command -v pyenv &>/dev/null; then
+    eval "$(pyenv init --path)"
+    eval "$(pyenv init -)"
+    command -v pyenv-virtualenv-init &>/dev/null && eval "$(pyenv virtualenv-init -)"
+fi
+
+[[ -f "$HOME/.deno/env" ]] && . "$HOME/.deno/env"
+
+# Conda Initialization
+_conda_base="$HOMEBREW_PREFIX/Caskroom/miniconda/base"
+if [[ -x "$_conda_base/bin/conda" ]]; then
+    if __conda_setup="$("$_conda_base/bin/conda" 'shell.zsh' 'hook' 2> /dev/null)"; then
+        eval "$__conda_setup"
+    elif [[ -f "$_conda_base/etc/profile.d/conda.sh" ]]; then
+        . "$_conda_base/etc/profile.d/conda.sh"
+    else
+        export PATH="$_conda_base/bin:$PATH"
+    fi
+    unset __conda_setup
+fi
+unset _conda_base
+
+export VCPKG_ROOT="$HOME/vcpkg"
+export EDITOR="nano"
+_path_prepend "$HOME/.zwol"
+
+# Broot
+command -v broot &>/dev/null && eval "$(broot --print-shell-function zsh)"
+
+# >>> ghost-complete shell integration >>>
+if [[ -f "$HOME/.config/ghost-complete/shell/ghost-complete.zsh" ]]; then
+  source "$HOME/.config/ghost-complete/shell/ghost-complete.zsh"
+fi
+# <<< ghost-complete shell integration <<<
+
+export PATH="$HOME/.local/bin:$PATH"
+
+unfunction _path_prepend
+
+# Secrets, personal settings and settings for this Mac only
+[[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"

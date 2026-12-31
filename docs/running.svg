@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 816 919" width="816" height="919" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14">
+<rect width="100%" height="100%" rx="12" fill="#16161e"/>
+<circle cx="22" cy="20" r="6" fill="#ff5f57"/>
+<circle cx="42" cy="20" r="6" fill="#febc2e"/>
+<circle cx="62" cy="20" r="6" fill="#28c840"/>
+<text x="36.9" y="73" fill="#87d787" textLength="8.4" xml:space="preserve">✓</text>
+<text x="45.3" y="73" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> Preferences                </text>
+<text x="281.3" y="73" fill="#8a8a8a" textLength="126.4" xml:space="preserve">will be changed</text>
+<text x="36.9" y="111" fill="#d6d6e0" textLength="75.9" xml:space="preserve" font-weight="bold">App Store</text>
+<text x="36.9" y="130" fill="#8a8a8a" textLength="649.1" xml:space="preserve">Sign in to the App Store app before you start. Its apps install last and need</text>
+<text x="36.9" y="149" fill="#8a8a8a" textLength="708.1" xml:space="preserve">your password once. After the first few minutes, everything until then is hands-off.</text>
+<text x="36.9" y="206" fill="#af87ff" textLength="16.9" xml:space="preserve">━━</text>
+<text x="53.7" y="206" fill="#8a8a8a" textLength="236.0" xml:space="preserve">────────────────────────────</text>
+<text x="306.6" y="206" fill="#8a8a8a" textLength="33.7" xml:space="preserve">1/15</text>
+<text x="36.9" y="225" fill="#d6d6e0" textLength="50.6" xml:space="preserve" font-weight="bold">GitHub</text>
+<text x="36.9" y="263" fill="#8a8a8a" textLength="590.1" xml:space="preserve">Each Mac gets its own SSH key. The private half never leaves this Mac.</text>
+<text x="36.9" y="282" fill="#8a8a8a" textLength="590.1" xml:space="preserve">Without it, git uses your GitHub sign-in over HTTPS, which also works.</text>
+<text x="36.9" y="320" fill="#8a8a8a" textLength="8.4" xml:space="preserve">·</text>
+<text x="45.3" y="320" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> SSH key                    </text>
+<text x="281.3" y="320" fill="#8a8a8a" textLength="227.6" xml:space="preserve">skipped; git will use HTTPS</text>
+<text x="36.9" y="358" fill="#af87ff" textLength="33.7" xml:space="preserve">━━━━</text>
+<text x="70.6" y="358" fill="#8a8a8a" textLength="219.2" xml:space="preserve">──────────────────────────</text>
+<text x="306.6" y="358" fill="#8a8a8a" textLength="33.7" xml:space="preserve">2/15</text>
+<text x="36.9" y="377" fill="#d6d6e0" textLength="286.6" xml:space="preserve" font-weight="bold">Installers that need your password</text>
+<text x="36.9" y="415" fill="#af87ff" textLength="8.4" xml:space="preserve">…</text>
+<text x="45.3" y="415" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> zulu@17                    </text>
+<text x="281.3" y="415" fill="#8a8a8a" textLength="337.2" xml:space="preserve">working; type your Mac password if asked</text>
+<text x="36.9" y="434" fill="#87d787" textLength="8.4" xml:space="preserve">✓</text>
+<text x="45.3" y="434" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> zulu@17                    </text>
+<text x="281.3" y="434" fill="#8a8a8a" textLength="92.7" xml:space="preserve">Java 17  0s</text>
+<text x="36.9" y="453" fill="#af87ff" textLength="8.4" xml:space="preserve">…</text>
+<text x="45.3" y="453" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> zoom                       </text>
+<text x="281.3" y="453" fill="#8a8a8a" textLength="337.2" xml:space="preserve">working; type your Mac password if asked</text>
+<text x="36.9" y="472" fill="#87d787" textLength="8.4" xml:space="preserve">✓</text>
+<text x="45.3" y="472" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> zoom                       </text>
+<text x="281.3" y="472" fill="#8a8a8a" textLength="126.4" xml:space="preserve">Video calls  0s</text>
+<text x="36.9" y="491" fill="#af87ff" textLength="8.4" xml:space="preserve">…</text>
+<text x="45.3" y="491" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> realvnc-connect-viewer     </text>
+<text x="281.3" y="491" fill="#8a8a8a" textLength="337.2" xml:space="preserve">working; type your Mac password if asked</text>
+<text x="36.9" y="510" fill="#87d787" textLength="8.4" xml:space="preserve">✓</text>
+<text x="45.3" y="510" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> realvnc-connect-viewer     </text>
+<text x="281.3" y="510" fill="#8a8a8a" textLength="151.7" xml:space="preserve">Remote desktop  0s</text>
+<text x="36.9" y="548" fill="#af87ff" textLength="50.6" xml:space="preserve">━━━━━━</text>
+<text x="87.4" y="548" fill="#8a8a8a" textLength="202.3" xml:space="preserve">────────────────────────</text>
+<text x="306.6" y="548" fill="#8a8a8a" textLength="33.7" xml:space="preserve">3/15</text>
+<text x="36.9" y="567" fill="#d6d6e0" textLength="151.7" xml:space="preserve" font-weight="bold">Command-line tools</text>
+<text x="36.9" y="605" fill="#8a8a8a" textLength="8.4" xml:space="preserve">·</text>
+<text x="45.3" y="605" fill="#d6d6e0" textLength="750.3" xml:space="preserve"> 2 already installed                                                                     </text>
+<text x="36.9" y="624" fill="#87d787" textLength="8.4" xml:space="preserve">✓</text>
+<text x="45.3" y="624" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> bat                        </text>
+<text x="281.3" y="624" fill="#8a8a8a" textLength="269.8" xml:space="preserve">cat with syntax highlighting  1s</text>
+<text x="36.9" y="643" fill="#87d787" textLength="8.4" xml:space="preserve">✓</text>
+<text x="45.3" y="643" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> broot                      </text>
+<text x="281.3" y="643" fill="#8a8a8a" textLength="252.9" xml:space="preserve">Navigate folders as a tree  1s</text>
+<text x="36.9" y="662" fill="#87d787" textLength="8.4" xml:space="preserve">✓</text>
+<text x="45.3" y="662" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> tree                       </text>
+<text x="281.3" y="662" fill="#8a8a8a" textLength="227.6" xml:space="preserve">Print folders as a tree  1s</text>
+<text x="36.9" y="681" fill="#87d787" textLength="8.4" xml:space="preserve">✓</text>
+<text x="45.3" y="681" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> ripgrep                    </text>
+<text x="281.3" y="681" fill="#8a8a8a" textLength="210.8" xml:space="preserve">Fast recursive search  1s</text>
+<text x="36.9" y="700" fill="#87d787" textLength="8.4" xml:space="preserve">✓</text>
+<text x="45.3" y="700" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> neovim                     </text>
+<text x="281.3" y="700" fill="#8a8a8a" textLength="168.6" xml:space="preserve">Vim-based editor  1s</text>
+<text x="36.9" y="719" fill="#87d787" textLength="8.4" xml:space="preserve">✓</text>
+<text x="45.3" y="719" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> just                       </text>
+<text x="281.3" y="719" fill="#8a8a8a" textLength="202.3" xml:space="preserve">Run project commands  1s</text>
+<text x="36.9" y="738" fill="#87d787" textLength="8.4" xml:space="preserve">✓</text>
+<text x="45.3" y="738" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> watch                      </text>
+<text x="281.3" y="738" fill="#8a8a8a" textLength="261.3" xml:space="preserve">Re-run a command on a timer  1s</text>
+<text x="36.9" y="757" fill="#87d787" textLength="8.4" xml:space="preserve">✓</text>
+<text x="45.3" y="757" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> watchman                   </text>
+<text x="281.3" y="757" fill="#8a8a8a" textLength="286.6" xml:space="preserve">Run commands when files change  1s</text>
+<text x="36.9" y="776" fill="#87d787" textLength="8.4" xml:space="preserve">✓</text>
+<text x="45.3" y="776" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> parallel                   </text>
+<text x="281.3" y="776" fill="#8a8a8a" textLength="286.6" xml:space="preserve">Run shell commands in parallel  1s</text>
+<text x="36.9" y="795" fill="#87d787" textLength="8.4" xml:space="preserve">✓</text>
+<text x="45.3" y="795" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> scc                        </text>
+<text x="281.3" y="795" fill="#8a8a8a" textLength="193.9" xml:space="preserve">Count lines of code  0s</text>
+<text x="36.9" y="814" fill="#87d787" textLength="8.4" xml:space="preserve">✓</text>
+<text x="45.3" y="814" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> shellcheck                 </text>
+<text x="281.3" y="814" fill="#8a8a8a" textLength="185.5" xml:space="preserve">Lint shell scripts  0s</text>
+<text x="36.9" y="833" fill="#87d787" textLength="8.4" xml:space="preserve">✓</text>
+<text x="45.3" y="833" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> hadolint                   </text>
+<text x="281.3" y="833" fill="#8a8a8a" textLength="168.6" xml:space="preserve">Lint Dockerfiles  0s</text>
+<text x="36.9" y="852" fill="#87d787" textLength="8.4" xml:space="preserve">✓</text>
+<text x="45.3" y="852" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> gitleaks                   </text>
+<text x="281.3" y="852" fill="#8a8a8a" textLength="244.5" xml:space="preserve">Find secrets in git repos  0s</text>
+<text x="36.9" y="871" fill="#87d787" textLength="8.4" xml:space="preserve">✓</text>
+<text x="45.3" y="871" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> git-cliff                  </text>
+<text x="281.3" y="871" fill="#8a8a8a" textLength="193.9" xml:space="preserve">Generate changelogs  0s</text>
+<text x="36.9" y="890" fill="#87d787" textLength="8.4" xml:space="preserve">✓</text>
+<text x="45.3" y="890" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> croc                       </text>
+<text x="281.3" y="890" fill="#8a8a8a" textLength="269.8" xml:space="preserve">Send files between computers  0s</text>
+</svg>

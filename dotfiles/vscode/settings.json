@@ -1,0 +1,154 @@
+{
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "git.autofetch": true,
+  "editor.fontWeight": 450,
+  "terminal.integrated.defaultProfile.windows": "Git Bash",
+  "[jsonc]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
+  "[html]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[go]": {
+    "editor.defaultFormatter": "golang.go"
+  },
+  "tailwindCSS.includeLanguages": {
+    "typescript": "javascript", // if you are using typescript
+    "typescriptreact": "javascript", // if you are using typescript with react
+    "css": "css",
+    "html": "html"
+  },
+  // allow autocomplete for ArkType expressions like "string | num"
+  "editor.quickSuggestions": {
+    "strings": "on"
+  },
+  // prioritize ArkType's "type" for autoimports
+  "typescript.preferences.autoImportSpecifierExcludeRegexes": [
+    "^(node:)?os$"
+  ],
+  "tailwindCSS.experimental.classRegex": [
+    "tw`([^`]*)", // tw`...`
+    "tw\\.[^`]+`([^`]*)`", // tw.xxx<xxx>`...`
+    "tw\\(.*?\\).*?`([^`]*)", // tw(Component)<xxx>`...`
+    "className\\: '([^']*)'"
+  ],
+  "githubPullRequests.createOnPublishBranch": "never",
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "editor.tabSize": 2,
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "rust-analyzer.diagnostics.disabled": ["unresolved-proc-macro"],
+  "explorer.confirmDragAndDrop": false,
+  "githubPullRequests.pullBranch": "never",
+  "workbench.iconTheme": "material-icon-theme",
+  "git.confirmSync": false,
+  "editor.accessibilitySupport": "off",
+  "[python]": {
+    "editor.formatOnType": true,
+    "editor.formatOnSave": false,
+    "editor.defaultFormatter": "ms-python.black-formatter"
+  },
+  "githubPullRequests.fileListLayout": "tree",
+  "svelte.enable-ts-plugin": true,
+  "liveshare.accessibility.voiceEnabled": true,
+  "[svelte]": {
+    "editor.defaultFormatter": "svelte.svelte-vscode"
+  },
+  "editor.fontSize": 18,
+  "python.languageServer": "Pylance",
+  "go.goroot": "/opt/homebrew/opt/go/libexec",
+  "go.toolsEnvVars": {
+    "PATH": "/opt/homebrew/bin:${env:PATH}"
+  },
+  "go.toolsManagement.autoUpdate": true,
+  "editor.fontFamily": "'JetBrains Mono'",
+  "editor.fontLigatures": true,
+  "editor.fontVariations": false,
+  "black-formatter.args": ["--line-length=120"],
+  "prettier.printWidth": 120,
+  "go.formatTool": "gofumpt",
+  "go.alternateTools": {
+    " goformat": "gofumpt"
+  },
+  "go.formatFlags": ["-l -w"],
+  "jupyter.askForKernelRestart": false,
+  "editor.formatOnSave": true,
+  "go.lintTool": "revive",
+  "go.lintOnSave": "workspace",
+  "go.lintFlags": ["-config", "${workspaceFolder}/revive.toml"],
+  "tabby.inlineCompletion.triggerMode": "manual",
+  "workbench.editor.labelFormat": "short",
+  "explorer.compactFolders": false,
+  "svelte.plugin.svelte.defaultScriptLanguage": "ts",
+  "aws.telemetry": false,
+  "redhat.telemetry.enabled": false,
+  "terminal.external.osxExec": "Warp.app",
+  "prettier.useEditorConfig": false,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "diffEditor.ignoreTrimWhitespace": false,
+  "workbench.preferredDarkColorTheme": "Visual Studio Dark",
+  "git.ignoreRebaseWarning": true,
+  "workbench.editor.closeOnFileDelete": true,
+  "git.replaceTagsWhenPull": true,
+  "biome.suggestInstallingGlobally": false,
+  "workbench.colorTheme": "Dark+",
+  "workbench.colorCustomizations": {
+    "terminal.background": "#00000000"
+  },
+  "terminal.integrated.gpuAcceleration": "off",
+  "window.systemColorTheme": "dark",
+  "window.autoDetectColorScheme": false,
+  "window.titleBarStyle": "custom",
+  "github.copilot.advanced": {},
+  "typescript.preferences.preferTypeOnlyAutoImports": true,
+  "[dockercompose]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.autoIndent": "advanced",
+    "editor.quickSuggestions": {
+      "other": true,
+      "comments": false,
+      "strings": true
+    },
+    "editor.defaultFormatter": "redhat.vscode-yaml"
+  },
+  "[github-actions-workflow]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml"
+  },
+  "makefile.configureOnOpen": true,
+  "continue.showInlineTip": false,
+  "json.schemaDownload.trustedDomains": {
+    "https://schemastore.azurewebsites.net/": true,
+    "https://raw.githubusercontent.com/microsoft/vscode/": true,
+    "https://raw.githubusercontent.com/devcontainers/spec/": true,
+    "https://www.schemastore.org/": true,
+    "https://json.schemastore.org/": true,
+    "https://json-schema.org/": true,
+    "https://developer.microsoft.com/json-schemas/": true,
+    "https://biomejs.dev": true
+  },
+  "claudeCode.preferredLocation": "panel",
+  "chat.disableAIFeatures": true,
+  "files.associations": {
+    "*.Dockerfile.j2": "dockerfile",
+    "Dockerfile.j2": "dockerfile",
+    "compose.yaml.j2": "dockercompose",
+    "compose.yml.j2": "dockercompose",
+    "docker-compose.yml.j2": "dockercompose",
+    "docker-compose.yaml.j2": "dockercompose",
+    "*.json.j2": "json",
+    "*.yml.j2": "yaml",
+    "*.yaml.j2": "yaml",
+    "*.env.j2": "dotenv"
+  }
+}

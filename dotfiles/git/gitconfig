@@ -1,0 +1,8 @@
+# Managed by mac-setup. Your name, email and GitHub sign-in method are written
+# to ~/.gitconfig.local by install.sh, so they can differ per Mac.
+[pull]
+	rebase = true
+[fetch]
+	prune = true
+[include]
+	path = ~/.gitconfig.local

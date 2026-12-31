@@ -1,0 +1,20 @@
+# Font setup with ligatures enabled
+font-family = "JetBrains Mono"
+font-size = 13.5
+font-thicken = true
+
+# Native macOS blur & transparency
+background-opacity = 0.88
+background-blur-radius = 20
+
+# Window padding & native titlebar style
+window-padding-x = 12
+window-padding-y = 10
+macos-titlebar-style = hidden
+macos-option-as-alt = true
+
+# Integrated theme selection (built-in themes)
+theme = branch
+
+shell-integration-features = ssh-env,ssh-terminfo
+

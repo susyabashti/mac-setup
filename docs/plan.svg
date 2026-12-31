@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 816 900" width="816" height="900" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14">
+<rect width="100%" height="100%" rx="12" fill="#16161e"/>
+<circle cx="22" cy="20" r="6" fill="#ff5f57"/>
+<circle cx="42" cy="20" r="6" fill="#febc2e"/>
+<circle cx="62" cy="20" r="6" fill="#28c840"/>
+<text x="36.9" y="73" fill="#af87ff" textLength="413.1" xml:space="preserve">╭───────────────────────────────────────────────╮</text>
+<text x="36.9" y="92" fill="#af87ff" textLength="8.4" xml:space="preserve">│</text>
+<text x="441.5" y="92" fill="#af87ff" textLength="8.4" xml:space="preserve">│</text>
+<text x="36.9" y="111" fill="#af87ff" textLength="8.4" xml:space="preserve">│</text>
+<text x="70.6" y="111" fill="#af87ff" textLength="75.9" xml:space="preserve" font-weight="bold">mac-setup</text>
+<text x="441.5" y="111" fill="#af87ff" textLength="8.4" xml:space="preserve">│</text>
+<text x="36.9" y="130" fill="#af87ff" textLength="8.4" xml:space="preserve">│</text>
+<text x="70.6" y="130" fill="#8a8a8a" textLength="370.9" xml:space="preserve">MacBook Air · Apple silicon · macOS 27      </text>
+<text x="441.5" y="130" fill="#af87ff" textLength="8.4" xml:space="preserve">│</text>
+<text x="36.9" y="149" fill="#af87ff" textLength="8.4" xml:space="preserve">│</text>
+<text x="45.3" y="149" fill="#d6d6e0" textLength="396.2" xml:space="preserve">   94 GB free                                  </text>
+<text x="441.5" y="149" fill="#af87ff" textLength="8.4" xml:space="preserve">│</text>
+<text x="36.9" y="168" fill="#af87ff" textLength="8.4" xml:space="preserve">│</text>
+<text x="441.5" y="168" fill="#af87ff" textLength="8.4" xml:space="preserve">│</text>
+<text x="36.9" y="187" fill="#af87ff" textLength="413.1" xml:space="preserve">╰───────────────────────────────────────────────╯</text>
+<text x="36.9" y="225" fill="#87d787" textLength="8.4" xml:space="preserve">✓</text>
+<text x="45.3" y="225" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> gh                         </text>
+<text x="281.3" y="225" fill="#8a8a8a" textLength="236.0" xml:space="preserve">needed by this installer  0s</text>
+<text x="36.9" y="282" fill="#d6d6e0" textLength="67.4" xml:space="preserve" font-weight="bold">The plan</text>
+<text x="36.9" y="301" fill="#af87ff" textLength="8.4" xml:space="preserve">+</text>
+<text x="45.3" y="301" fill="#d6d6e0" textLength="320.3" xml:space="preserve"> GitHub                               </text>
+<text x="365.6" y="301" fill="#8a8a8a" textLength="168.6" xml:space="preserve">SSH key for this Mac</text>
+<text x="36.9" y="320" fill="#af87ff" textLength="8.4" xml:space="preserve">+</text>
+<text x="45.3" y="320" fill="#d6d6e0" textLength="320.3" xml:space="preserve"> Installers that need your password   </text>
+<text x="365.6" y="320" fill="#8a8a8a" textLength="101.2" xml:space="preserve">3 to install</text>
+<text x="36.9" y="339" fill="#af87ff" textLength="8.4" xml:space="preserve">+</text>
+<text x="45.3" y="339" fill="#d6d6e0" textLength="320.3" xml:space="preserve"> Command-line tools                   </text>
+<text x="365.6" y="339" fill="#8a8a8a" textLength="244.5" xml:space="preserve">28 to install, 2 already here</text>
+<text x="36.9" y="358" fill="#af87ff" textLength="8.4" xml:space="preserve">+</text>
+<text x="45.3" y="358" fill="#d6d6e0" textLength="320.3" xml:space="preserve"> Languages                            </text>
+<text x="365.6" y="358" fill="#8a8a8a" textLength="109.6" xml:space="preserve">18 to install</text>
+<text x="36.9" y="377" fill="#af87ff" textLength="8.4" xml:space="preserve">+</text>
+<text x="45.3" y="377" fill="#d6d6e0" textLength="320.3" xml:space="preserve"> Containers and cloud                 </text>
+<text x="365.6" y="377" fill="#8a8a8a" textLength="109.6" xml:space="preserve">16 to install</text>
+<text x="36.9" y="396" fill="#af87ff" textLength="8.4" xml:space="preserve">+</text>
+<text x="45.3" y="396" fill="#d6d6e0" textLength="320.3" xml:space="preserve"> AI tools                             </text>
+<text x="365.6" y="396" fill="#8a8a8a" textLength="109.6" xml:space="preserve">11 to install</text>
+<text x="36.9" y="415" fill="#af87ff" textLength="8.4" xml:space="preserve">+</text>
+<text x="45.3" y="415" fill="#d6d6e0" textLength="320.3" xml:space="preserve"> Developer apps                       </text>
+<text x="365.6" y="415" fill="#8a8a8a" textLength="109.6" xml:space="preserve">11 to install</text>
+<text x="36.9" y="434" fill="#af87ff" textLength="8.4" xml:space="preserve">+</text>
+<text x="45.3" y="434" fill="#d6d6e0" textLength="320.3" xml:space="preserve"> Everyday apps                        </text>
+<text x="365.6" y="434" fill="#8a8a8a" textLength="109.6" xml:space="preserve">16 to install</text>
+<text x="36.9" y="453" fill="#af87ff" textLength="8.4" xml:space="preserve">+</text>
+<text x="45.3" y="453" fill="#d6d6e0" textLength="320.3" xml:space="preserve"> Shell                                </text>
+<text x="365.6" y="453" fill="#8a8a8a" textLength="320.3" xml:space="preserve">Oh My Zsh, its plugins, ghost-complete</text>
+<text x="36.9" y="472" fill="#af87ff" textLength="8.4" xml:space="preserve">+</text>
+<text x="45.3" y="472" fill="#d6d6e0" textLength="320.3" xml:space="preserve"> Runtimes                             </text>
+<text x="365.6" y="472" fill="#8a8a8a" textLength="278.2" xml:space="preserve">Node LTS, Python 3.10, Helm repos</text>
+<text x="36.9" y="491" fill="#af87ff" textLength="8.4" xml:space="preserve">+</text>
+<text x="45.3" y="491" fill="#d6d6e0" textLength="320.3" xml:space="preserve"> Config files                         </text>
+<text x="365.6" y="491" fill="#8a8a8a" textLength="379.3" xml:space="preserve">zsh, git, Ghostty, Zed, VS Code, Neovim, k9s…</text>
+<text x="36.9" y="510" fill="#af87ff" textLength="8.4" xml:space="preserve">+</text>
+<text x="45.3" y="510" fill="#d6d6e0" textLength="320.3" xml:space="preserve"> Go, Python and Node tools            </text>
+<text x="365.6" y="510" fill="#8a8a8a" textLength="109.6" xml:space="preserve">22 to install</text>
+<text x="36.9" y="529" fill="#af87ff" textLength="8.4" xml:space="preserve">+</text>
+<text x="45.3" y="529" fill="#d6d6e0" textLength="320.3" xml:space="preserve"> VS Code extensions                   </text>
+<text x="365.6" y="529" fill="#8a8a8a" textLength="109.6" xml:space="preserve">88 to install</text>
+<text x="36.9" y="548" fill="#af87ff" textLength="8.4" xml:space="preserve">+</text>
+<text x="45.3" y="548" fill="#d6d6e0" textLength="320.3" xml:space="preserve"> macOS preferences                    </text>
+<text x="365.6" y="548" fill="#8a8a8a" textLength="236.0" xml:space="preserve">Dock, dark mode, mouse speed</text>
+<text x="36.9" y="567" fill="#af87ff" textLength="8.4" xml:space="preserve">+</text>
+<text x="45.3" y="567" fill="#d6d6e0" textLength="320.3" xml:space="preserve"> App Store                            </text>
+<text x="365.6" y="567" fill="#8a8a8a" textLength="109.6" xml:space="preserve">12 to install</text>
+<text x="36.9" y="605" fill="#8a8a8a" textLength="733.4" xml:space="preserve">From outside the official Homebrew catalog. Each is trusted by name, not its whole tap:</text>
+<text x="36.9" y="624" fill="#ffd75f" textLength="708.1" xml:space="preserve">stanmarek/tap/ghost-complete outlmd/outl/outl-beta oven-sh/bun/bun derailed/k9s/k9s </text>
+<text x="36.9" y="643" fill="#ffd75f" textLength="531.1" xml:space="preserve">fluxcd/tap/flux stripe/stripe-cli/stripe supabase/tap/supabase </text>
+<text x="36.9" y="662" fill="#ffd75f" textLength="573.2" xml:space="preserve">outlmd/outl/outl-desktop-beta crmne/tap/zapfast crmne/tap/spotifast </text>
+<text x="36.9" y="700" fill="#d6d6e0" textLength="362.5" xml:space="preserve" font-weight="bold">Some config files already exist on this Mac</text>
+<text x="36.9" y="719" fill="#ffd75f" textLength="8.4" xml:space="preserve">~</text>
+<text x="45.3" y="719" fill="#d6d6e0" textLength="750.3" xml:space="preserve"> ~/.zshrc                                                                                </text>
+<text x="36.9" y="757" fill="#eeeeee" textLength="227.6" xml:space="preserve">What should happen to them?</text>
+<text x="36.9" y="776" fill="#af87ff" textLength="396.2" xml:space="preserve">› Back them up, then use the ones from the repo</text>
+<text x="20.0" y="795" fill="#d6d6e0" textLength="775.6" xml:space="preserve">    Show me the differences first                                                           </text>
+<text x="20.0" y="814" fill="#d6d6e0" textLength="775.6" xml:space="preserve">    Keep mine                                                                               </text>
+<text x="36.9" y="871" fill="#626262" textLength="33.7" xml:space="preserve">←↓↑→</text>
+<text x="79.0" y="871" fill="#4a4a4a" textLength="67.4" xml:space="preserve">navigate</text>
+<text x="146.4" y="871" fill="#3c3c3c" textLength="25.3" xml:space="preserve"> • </text>
+<text x="171.7" y="871" fill="#626262" textLength="42.1" xml:space="preserve">enter</text>
+<text x="222.3" y="871" fill="#4a4a4a" textLength="50.6" xml:space="preserve">submit</text>
+</svg>

@@ -1,0 +1,255 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "proxy": "",
+  "context_servers": {
+    "dropbox-mcp": {
+      "enabled": false,
+      "url": "https://docs.dropboxapi.com/_mcp/server"
+    },
+    "rivalsearchmcp": {
+      "enabled": false,
+      "url": "https://RivalSearchMCP.fastmcp.app/mcp"
+    },
+    "sveltekit-mcp": {
+      "enabled": false,
+      "url": "https://mcp.svelte.dev/mcp"
+    }
+  },
+  "telemetry": {
+    "diagnostics": true,
+    "metrics": false,
+    "anthropic_retention": false
+  },
+  "lsp": {
+    "gopls": {
+      "initialization_options": {
+        "env": {
+          "GOOS": "darwin"
+        }
+      }
+    }
+  },
+  "semantic_tokens": "combined",
+  "diff_view_style": "split",
+  "cli_default_open_behavior": "new_window",
+  "icon_theme": "Material Icon Theme",
+  "project_panel": {
+    "dock": "left",
+  },
+  "outline_panel": {
+    "dock": "left",
+  },
+  "collaboration_panel": {
+    "dock": "left",
+  },
+  "agent": {
+    "show_turn_stats": true,
+    "auto_compact": {
+      "enabled": true,
+      "threshold": "97%"
+    },
+    "profiles": {
+      "write-with-sub-agents": {
+        "name": "Write with Sub agents",
+        "tools": {
+          "apply_code_action": true,
+          "ask_user": true,
+          "copy_path": true,
+          "create_directory": true,
+          "create_thread": true,
+          "delete_path": true,
+          "diagnostics": true,
+          "edit_file": true,
+          "fetch": true,
+          "find_path": true,
+          "find_references": true,
+          "get_code_actions": true,
+          "go_to_definition": true,
+          "grep": true,
+          "list_agents_and_models": true,
+          "list_directory": true,
+          "move_path": true,
+          "read_file": true,
+          "rename_symbol": true,
+          "search_web": true,
+          "skill": true,
+          "spawn_agent": true,
+          "terminal": true,
+          "write_file": true
+        },
+        "enable_all_context_servers": true,
+        "context_servers": {}
+      },
+      "write": {
+        "name": "Write",
+        "tools": {
+          "copy_path": true,
+          "create_directory": true,
+          "create_thread": true,
+          "delete_path": true,
+          "diagnostics": true,
+          "apply_code_action": true,
+          "ask_user": true,
+          "edit_file": true,
+          "write_file": true,
+          "fetch": true,
+          "find_path": true,
+          "find_references": true,
+          "get_code_actions": true,
+          "go_to_definition": true,
+          "list_agents_and_models": true,
+          "list_directory": true,
+          "move_path": true,
+          "rename_symbol": true,
+          "read_file": true,
+          "grep": true,
+          "skill": true,
+          "spawn_agent": false,
+          "terminal": true,
+          "search_web": true
+        },
+        "enable_all_context_servers": true,
+        "context_servers": {}
+      },
+      "readonly": {
+        "name": "readonly",
+        "tools": {
+          "spawn_agent": true,
+          "terminal": true,
+          "ask_user": true,
+          "diagnostics": true,
+          "fetch": true,
+          "find_path": true,
+          "grep": true,
+          "list_directory": true,
+          "read_file": true
+        },
+        "enable_all_context_servers": false,
+        "context_servers": {}
+      }
+    },
+    "tool_permissions": {
+      "tools": {
+        "fetch": {
+          "always_allow": [
+            {
+              "pattern": "^https?://raw\\.githubusercontent\\.com"
+            }
+          ]
+        },
+        "write_file": {
+          "default": "allow"
+        },
+        "create_directory": {
+          "default": "allow"
+        },
+        "skill": {
+          "default": "allow"
+        },
+        "terminal": {
+          "default": "allow"
+        }
+      }
+    },
+    "sandbox_permissions": {
+      "allow_unsandboxed": true,
+      "network_hosts": [
+        "example.com"
+      ]
+    },
+    "default_profile": "write-with-sub-agents",
+    "dock": "right",
+    "model_parameters": [],
+  },
+  "git_panel": {
+    "dock": "left",
+  },
+  "ui_font_size": 16,
+  "buffer_font_size": 16,
+  "theme": {
+    "mode": "system",
+    "light": "One Light",
+    "dark": "One Dark Pro",
+  },
+  "global_lsp_settings": {
+    "semantic_token_rules": [
+      {
+        "token_type": "keyword",
+        "token_modifiers": ["todo"],
+        "foreground_color": "#FF8C00",
+        "background_color": "#2B1700",
+        "font_weight": "bold",
+      },
+      {
+        "token_type": "keyword",
+        "token_modifiers": ["fixme"],
+        "foreground_color": "#FF2D55",
+        "background_color": "#2B0011",
+        "font_weight": "bold",
+      },
+      {
+        "token_type": "keyword",
+        "token_modifiers": ["hack"],
+        "foreground_color": "#FFD60A",
+        "background_color": "#272100",
+        "font_weight": "bold",
+      },
+      {
+        "token_type": "keyword",
+        "token_modifiers": ["note"],
+        "foreground_color": "#0A84FF",
+        "background_color": "#001B2B",
+        "font_weight": "bold",
+      },
+      {
+        "token_type": "keyword",
+        "token_modifiers": ["info"],
+        "foreground_color": "#0A84FF",
+        "background_color": "#001B2B",
+        "font_weight": "bold",
+      },
+      {
+        "token_type": "keyword",
+        "token_modifiers": ["warn"],
+        "foreground_color": "#FF9F0A",
+        "background_color": "#271B00",
+        "font_weight": "bold",
+      },
+      {
+        "token_type": "keyword",
+        "token_modifiers": ["warning"],
+        "foreground_color": "#FF9F0A",
+        "background_color": "#271B00",
+        "font_weight": "bold",
+      },
+      {
+        "token_type": "keyword",
+        "token_modifiers": ["bug"],
+        "foreground_color": "#FF453A",
+        "background_color": "#2B0A00",
+        "font_weight": "bold",
+      },
+      {
+        "token_type": "keyword",
+        "token_modifiers": ["xxx"],
+        "foreground_color": "#BF5AF2",
+        "background_color": "#1B0029",
+        "font_weight": "bold",
+      },
+      {
+        "token_type": "keyword",
+        "token_modifiers": ["deprecated"],
+        "foreground_color": "#98989D",
+        "background_color": "#1A1A1A",
+        "font_weight": "bold",
+      },
+    ],
+  },
+}
