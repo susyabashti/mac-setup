@@ -26,7 +26,9 @@ LOG_DIR="$HOME/Library/Logs/mac-setup/$STAMP"
 # The tests point these elsewhere.
 APPS_DIR=${MAC_SETUP_APPS_DIR:-/Applications} FONTS_DIR=${MAC_SETUP_FONTS_DIR:-/Library/Fonts}
 
-ASSUME_YES=0 DRY_RUN=0 ONLY='' N_INSTALLED=0 BACKED_UP=0
+ASSUME_YES=0 DRY_RUN=0 MINIMAL=0 ONLY='' N_INSTALLED=0 BACKED_UP=0
+# Roughly what each setup takes up, in GB. Xcode is most of the full one.
+FULL_GB=80 MINIMAL_GB=10
 
 # The same value .zshrc sets. gh, Homebrew, k9s and helm all keep settings
 # here, so the installer and your shell have to agree on it. An older .zshrc set
@@ -70,6 +72,7 @@ Usage: ./install.sh [options]
 
   With no options it asks what to install and shows the plan before it starts.
 
+  --minimal        Install only the essentials: the lines marked ★ in packages/
   --dry-run        Show the exact commands that would run, and change nothing
   --only a,b       Run only these steps
   --yes            Take the default answer to every question
@@ -106,9 +109,17 @@ welcome() {
   free=$(df -g "$HOME" | awk 'NR==2 {print $4}')
   printf '%smac-setup%s\n%s%s · %s · macOS %s\n%s GB free%s\n' "$BOLD$ACCENT" "$RESET" \
     "$DIM" "${model:-Mac}" "$chip" "$(sw_vers -productVersion)" "$free" "$RESET" | box
-  if [[ "$free" =~ ^[0-9]+$ ]] && (( free < 80 )); then
-    warn 'Disk space' "$free GB free. The full setup needs about 80 GB, mostly for Xcode."
+  [[ "$free" =~ ^[0-9]+$ ]] || return 0
+  if (( MINIMAL )); then
+    (( free < MINIMAL_GB )) && warn 'Disk space' "$free GB free. The minimal setup needs about $MINIMAL_GB GB."
+  elif (( free < FULL_GB )); then
+    warn 'Disk space' "$free GB free. The full setup needs about $FULL_GB GB, mostly for Xcode."
   fi
+  return 0
+}
+
+count_entries() { # count_entries [★]   Counts every list, or only the essentials.
+  cat "$ROOT"/packages/*.Brewfile | grep -cE "^(brew|cask|mas|go|uv|npm|cargo) .*${1:-}"
 }
 
 choose_steps() {
@@ -116,19 +127,23 @@ choose_steps() {
   SELECTED=()
   if [[ -n "$ONLY" ]]; then
     for s in "${ALL_STEPS[@]}"; do [[ ",$ONLY," == *",${s%%|*},"* ]] && SELECTED+=("${s%%|*}"); done
-    return 0
+  else
+    for s in "${ALL_STEPS[@]}"; do SELECTED+=("${s%%|*}"); done
   fi
-  for s in "${ALL_STEPS[@]}"; do SELECTED+=("${s%%|*}"); done
+  if (( MINIMAL )); then keep_essentials; return 0; fi
+  [[ -n "$ONLY" ]] && return 0
   if (( ASSUME_YES || DRY_RUN || ! INTERACTIVE )); then return 0; fi
 
   echo
   mode=$(pick_one 'How do you want to set up this Mac?' \
-    'Everything, like the main Mac::all' \
+    "Full: everything on the main Mac ($(count_entries) apps and tools, about $FULL_GB GB)::all" \
+    "Minimal: only the essentials ($(count_entries ★) apps and tools, about $MINIMAL_GB GB)::minimal" \
     'Choose sections::sections' \
     'Choose sections and single items::items' \
-    'Only show what would change::dry') || on_interrupt
+    'Only show what the full setup would do::dry') || on_interrupt
   case "$mode" in
     all) return 0 ;;
+    minimal) MINIMAL=1; keep_essentials; return 0 ;;
     dry) DRY_RUN=1; return 0 ;;
     sections|items) ;;
     *) on_interrupt ;;
@@ -154,19 +169,41 @@ choose_steps() {
 
 selected() { local s; for s in ${SELECTED[@]+"${SELECTED[@]}"}; do [[ "$s" == "$1" ]] && return 0; done; return 1; }
 
+# What a step without a list covers, minus what was left out.
+step_summary() {
+  local parts=()
+  case "$1" in
+    shell)
+      parts=('Oh My Zsh' 'its plugins')
+      left_out ghost-complete || parts+=(ghost-complete) ;;
+    runtimes)
+      left_out nvm || parts+=('Node LTS')
+      left_out pyenv || parts+=('Python 3.10')
+      left_out helm || parts+=('Helm repos')
+      (( ${#parts[@]} )) || parts=('Go settings') ;;
+    *) step_field "$1" 3; return ;;
+  esac
+  printf '%s\n' "${parts[@]}" | paste -sd, - | sed 's/,/, /g'
+}
+
 show_plan() {
-  local s entry trusted=''
+  local s entry trusted='' names
   heading 'The plan'
   for s in "${SELECTED[@]}"; do
     if has_list "$s"; then
       count_missing "$s"
       if (( N_MISSING )); then line '+' "$ACCENT" "$(printf '%-36s' "$(step_field "$s" 2)")" "$N_MISSING to install$( (( N_PRESENT )) && echo ", $N_PRESENT already here")"
       else line '✓' "$GREEN" "$(printf '%-36s' "$(step_field "$s" 2)")" 'nothing to do'; fi
+      names=''
       while IFS= read -r entry; do
-        parse_entry "$entry" && (( P_TRUST )) && ! is_installed && ! is_excluded "$entry" && trusted+="$P_NAME "
+        parse_entry "$entry" && ! is_installed && ! is_excluded "$entry" || continue
+        names+="${names:+, }$P_SHORT"
+        (( P_TRUST )) && trusted+="$P_NAME "
       done < <(entries "$s")
+      # Short enough to name here, and you have not seen yet what counts as essential.
+      (( MINIMAL )) && [[ -n "$names" ]] && fold -s -w "$(( $(columns) - 6 ))" <<<"$names" | sed "s/^/    $DIM/; s/\$/$RESET/"
     else
-      line '+' "$ACCENT" "$(printf '%-36s' "$(step_field "$s" 2)")" "$(step_field "$s" 3)"
+      line '+' "$ACCENT" "$(printf '%-36s' "$(step_field "$s" 2)")" "$(step_summary "$s")"
     fi
   done
   if [[ -n "$trusted" ]]; then
@@ -231,8 +268,10 @@ summary() {
   [[ -d "$APPS_DIR/OrbStack.app" && ! -S "$HOME/.orbstack/run/docker.sock" ]] && say 'Open OrbStack once, so that the docker command works.'
   [[ -d "$APPS_DIR/Xcode.app" ]] && say 'Open Xcode once to accept its license and add iOS support.'
   [[ -d "$APPS_DIR/Android Studio.app" && ! -d "$HOME/Library/Android/sdk" ]] && say 'Open Android Studio once to download the Android SDK.'
-  say 'Sign in to your apps and CLIs (npm login, aws configure, claude, codex).'
+  say "Sign in to your apps and CLIs (npm login, $(left_out awscli || echo 'aws configure, ')claude, codex)."
   say 'Copy over SSH keys and hosts for your own servers, if you need them.'
+  (( MINIMAL )) && say 'For the rest, run ./install.sh again and choose Full or sections.'
+  return 0
 }
 
 main() {
@@ -240,6 +279,7 @@ main() {
     case "$1" in
       --yes|-y) ASSUME_YES=1 ;;
       --dry-run|-n) DRY_RUN=1 ;;
+      --minimal|-m) MINIMAL=1 ;;
       --only) [[ $# -ge 2 ]] || { echo '--only needs a list of steps, for example: --only cli,shell' >&2; exit 2; }; ONLY=$2; shift ;;
       --only=*) ONLY=${1#*=} ;;
       --list) for s in "${ALL_STEPS[@]}"; do printf '%-12s %s: %s\n' "${s%%|*}" "$(cut -d'|' -f2 <<<"$s")" "$(cut -d'|' -f3 <<<"$s")"; done; exit 0 ;;

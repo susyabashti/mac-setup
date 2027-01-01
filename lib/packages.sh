@@ -3,14 +3,15 @@
 # The lists are ordinary Brewfiles, so `brew bundle --file=...` works on them too.
 
 # parse_entry <Brewfile line>   Sets P_TYPE, P_NAME, P_SHORT, P_DESC, P_APP, P_ID,
-# P_SOURCE and P_TRUST. Returns 1 for blank lines and comments.
+# P_SOURCE, P_TRUST and P_ESSENTIAL. Returns 1 for blank lines and comments.
 parse_entry() {
   local re='^(tap|brew|cask|mas|go|uv|npm|cargo)[[:space:]]+"([^"]+)"(.*)$' rest options
   [[ "$1" =~ $re ]] || return 1
   P_TYPE=${BASH_REMATCH[1]} P_NAME=${BASH_REMATCH[2]} rest=${BASH_REMATCH[3]}
-  P_DESC='' P_APP='' P_ID='' P_SOURCE='' P_TRUST=0
+  P_DESC='' P_APP='' P_ID='' P_SOURCE='' P_TRUST=0 P_ESSENTIAL=0
   options=$rest
   if [[ "$rest" == *'# '* ]]; then P_DESC=${rest#*# }; options=${rest%%# *}; fi
+  if [[ "$P_DESC" == '★ '* ]]; then P_ESSENTIAL=1; P_DESC=${P_DESC#'★ '}; fi
   if [[ "$P_DESC" == *'.app · '* ]]; then P_APP="${P_DESC%%.app · *}.app"; P_DESC=${P_DESC#*.app · }; fi
   re='id:[[:space:]]*([0-9]+)';          [[ "$options" =~ $re ]] && P_ID=${BASH_REMATCH[1]}
   re='source:[[:space:]]*"([^"]+)"';     [[ "$options" =~ $re ]] && P_SOURCE=${BASH_REMATCH[1]}
@@ -119,8 +120,25 @@ count_missing() { # count_missing <list>   Sets N_MISSING and N_PRESENT.
   return 0
 }
 
-EXCLUDED=''   # entries the user unticked, one per line
+EXCLUDED=''   # entries the user unticked or the minimal setup leaves out, one per line
 is_excluded() { [[ -n "$EXCLUDED" ]] && has_line "$EXCLUDED" "$1"; }
+# left_out <name>   The same, for steps that know a package by its name only.
+left_out() { [[ "$EXCLUDED" == *[\"/]"$1"\"* ]]; }
+
+# Leaves out everything without a ★, and the sections that have nothing left.
+keep_essentials() {
+  local s entry kept=() with_essentials=''
+  for s in "${ALL_STEPS[@]}"; do
+    s=${s%%|*}
+    has_list "$s" || { with_essentials+="$s"$'\n'; continue; }
+    while IFS= read -r entry; do
+      parse_entry "$entry" || continue
+      if (( P_ESSENTIAL )); then with_essentials+="$s"$'\n'; else EXCLUDED+="$entry"$'\n'; fi
+    done < <(entries "$s")
+  done
+  for s in ${SELECTED[@]+"${SELECTED[@]}"}; do has_line "$with_essentials" "$s" && kept+=("$s"); done
+  SELECTED=(${kept[@]+"${kept[@]}"})
+}
 
 # The command each package type needs before anything of that type can install.
 missing_tool() {

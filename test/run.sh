@@ -101,7 +101,15 @@ not() { ! "$@"; }
 equals() { [[ "$1" == "$2" ]]; }
 setup() { "$ROOT/install.sh" "$@" >"$FAKE/out" 2>&1 </dev/null; }
 called() { grep -Fq -- "$1" "$FAKE/state/calls"; }
-listed() { grep -hcE "^$1 " "$ROOT"/packages/*.Brewfile | paste -sd+ - | bc; }
+listed() { cat "$ROOT"/packages/*.Brewfile | grep -cE "^$1 .*${2:-}"; } # listed <type> [★]
+# Back to a Mac with nothing on it.
+new_mac() {
+  local f
+  for f in "$FAKE"/avail/*; do rm -f "$FAKE/bin/${f##*/}"; done
+  rm -rf "${FAKE:?}"/{home,state,apps,prefix}
+  mkdir -p "$FAKE"/{home,state,apps,prefix/opt/nvm}
+  : >"$FAKE/state/calls"
+}
 changes() { grep -cE '^(brew (install|tap|trust)|mas install|go install|npm install|cargo install|uv tool install|git clone|nvm install|pyenv install|helm repo add)' "$FAKE/state/calls"; }
 
 echo 'A dry run'
@@ -112,7 +120,28 @@ check 'leaves the home folder alone' equals "$(find "$HOME" | sort)" "$before"
 check 'installs nothing' equals "$(changes)" 0
 check 'shows the real commands' grep -Fq 'brew install --formula ripgrep' "$FAKE/out"
 
+echo 'The minimal setup'
+setup --minimal --dry-run; rc=$?
+check 'a dry run shows only the essentials' equals "$rc $(grep -c 'install --formula ripgrep' "$FAKE/out") $(grep -cE 'awscli|pyenv|App Store|★' "$FAKE/out") $(changes)" '0 1 0 0'
+setup --minimal --yes; rc=$?
+check 'succeeds, and skips nothing for lack of a tool' equals "$rc $(grep -c 'skipped:' "$FAKE/out")" '0 1'
+check 'the one thing it skips is the GitHub sign-in' grep -q 'SSH to GitHub *skipped' "$FAKE/out"
+check 'installs the essential formulas' equals "$(sort -u "$FAKE/state/formula" | wc -l | tr -d ' ')" "$(listed brew ★)"
+check 'installs the essential casks' equals "$(wc -l <"$FAKE/state/cask" | tr -d ' ')" "$(listed cask ★)"
+check 'installs the essential Go tools' equals "$(find "$HOME/go/bin" -type f | wc -l | tr -d ' ')" "$(listed go ★)"
+check 'installs Node, and no Python through pyenv' equals "$(grep -c 'nvm install --lts' "$FAKE/state/calls") $(grep -c '^pyenv' "$FAKE/state/calls")" '1 0'
+check 'installs nothing from the App Store' test ! -e "$FAKE/state/mas"
+check 'sets up the shell and config files' equals "$(readlink "$HOME/.zshrc") $(ls "$HOME/.config/ghost-complete/shell")" "$ROOT/dotfiles/zshrc init.zsh"
+: >"$FAKE/state/calls"
+setup --minimal --yes; rc=$?
+check 'changes nothing the second time' equals "$rc $(changes)" '0 0'
+setup --minimal --yes --only apps,app-store; rc=$?
+check 'works with --only' equals "$rc $(changes) $(grep -c 'App Store' "$FAKE/out")" '0 0 0'
+setup --yes; rc=$?
+check 'the full setup adds the rest later' equals "$rc $(sort -u "$FAKE/state/formula" | grep -vc '^mas$') $(wc -l <"$FAKE/state/cask" | tr -d ' ')" "0 $(listed brew) $(listed cask)"
+
 echo 'A new Mac, with one download that fails'
+new_mac
 echo 'my old zshrc' >"$HOME/.zshrc"
 FAKE_FAIL=figma setup --yes; rc=$?
 check 'reports the failure in its exit code' equals "$rc" 1

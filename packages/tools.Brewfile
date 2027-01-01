@@ -1,11 +1,12 @@
 # Developer tools installed by Go, uv, npm and Cargo
+# ★ marks what the minimal setup installs too.
 
-go "golang.org/x/tools/gopls"           # Go language server
+go "golang.org/x/tools/gopls"           # ★ Go language server
 go "github.com/go-delve/delve/cmd/dlv"  # Go debugger
-go "mvdan.cc/gofumpt"                   # Stricter gofmt
-go "golang.org/x/tools/cmd/goimports"   # Fix Go imports
-go "golang.org/x/tools/go/analysis/passes/fieldalignment/cmd/fieldalignment"  # Used by the gosopt alias
-go "github.com/mgechev/revive"          # Go linter
+go "mvdan.cc/gofumpt"                   # ★ Stricter gofmt
+go "golang.org/x/tools/cmd/goimports"   # ★ Fix Go imports
+go "golang.org/x/tools/go/analysis/passes/fieldalignment/cmd/fieldalignment"  # ★ Used by the gosopt alias
+go "github.com/mgechev/revive"          # ★ Go linter
 go "honnef.co/go/tools/cmd/staticcheck" # Go static analysis
 go "golang.org/x/vuln/cmd/govulncheck"  # Find known Go vulnerabilities
 go "github.com/fzipp/gocyclo/cmd/gocyclo"       # Go function complexity

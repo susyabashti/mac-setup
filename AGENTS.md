@@ -4,7 +4,7 @@ Sets up a Mac to match the main one. Entry point: `install.sh`.
 
 ## Where things are
 
-- `packages/*.Brewfile`: what gets installed. Valid Brewfiles, one entry per line. The comment after `#` is shown on screen.
+- `packages/*.Brewfile`: what gets installed. Valid Brewfiles, one entry per line. The comment after `#` is shown on screen. A comment that starts with ★ puts the line in the minimal setup.
 - `dotfiles/links.conf`: which config files go where. `link` stays in sync with the repo, `copy` is placed once.
 - `macos/defaults.conf`: macOS preferences.
 - `install.sh`: options, order of steps, plan and summary.
@@ -12,8 +12,9 @@ Sets up a Mac to match the main one. Entry point: `install.sh`.
 
 ## Common changes
 
-- Add a package: add a line to the matching Brewfile. For an app, start the comment with its bundle name (`# Zed.app · Code editor`), so that a copy installed without Homebrew is recognized. For a third-party tap, use the full name and `trusted: true`.
-- Add a step: add it to `ALL_STEPS` and `run_step` in `install.sh`.
+- Add a package: add a line to the matching Brewfile. For an app, start the comment with its bundle name (`# Zed.app · Code editor`, after the ★ if there is one), so that a copy installed without Homebrew is recognized. For a third-party tap, use the full name and `trusted: true`.
+- Change the minimal setup: add or remove the ★. A section with no ★ is left out of it. Anything a ★ line needs, such as Go for the `go` lines, needs one as well.
+- Add a step: add it to `ALL_STEPS` and `run_step` in `install.sh`. If it depends on a package, check `left_out <name>` first, so that it stays quiet when that package was not chosen.
 
 ## Check your work
 

@@ -1,6 +1,7 @@
 # Containers, Kubernetes and cloud
+# ★ marks what the minimal setup installs too.
 
-cask "orbstack"                         # OrbStack.app · Docker and Linux machines
+cask "orbstack"                         # ★ OrbStack.app · Docker and Linux machines
 brew "podman"                           # Containers without a daemon
 brew "kubernetes-cli"                   # kubectl
 brew "kube-ps1"                         # Shows the cluster in the prompt

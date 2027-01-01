@@ -1,6 +1,7 @@
 # Everyday apps
+# ★ marks what the minimal setup installs too.
 
-cask "maccy"                            # Maccy.app · Clipboard history
+cask "maccy"                            # ★ Maccy.app · Clipboard history
 cask "obsidian"                         # Obsidian.app · Notes
 tap "outlmd/outl", "https://github.com/outlmd/outl"
 cask "outlmd/outl/outl-desktop-beta", trusted: true  # outl.app · Outliner (beta)

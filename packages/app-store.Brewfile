@@ -1,4 +1,5 @@
 # Mac App Store. Sign in to the App Store first.
+# ★ marks what the minimal setup installs too.
 
 mas "Tailscale", id: 1475387142         # Private network
 mas "Amphetamine", id: 937984704        # Keep the Mac awake

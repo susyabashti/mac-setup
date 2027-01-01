@@ -150,7 +150,7 @@ step_shell() {
     item 'zsh-syntax-highlighting' 'colors commands as you type' '[[ -d "$plugins/zsh-syntax-highlighting" ]]' \
       -- clone zsh-users/zsh-syntax-highlighting "$plugins/zsh-syntax-highlighting"
   fi
-  if have ghost-complete || (( DRY_RUN )); then
+  if ! left_out ghost-complete && { have ghost-complete || (( DRY_RUN )); }; then
     item 'ghost-complete' 'autocomplete popup files' '[[ -f "$HOME/.config/ghost-complete/shell/init.zsh" ]]' \
       -- install_ghost_complete_files
   fi
@@ -169,13 +169,15 @@ install_node() {
 }
 
 step_runtimes() {
-  if [[ -s "${HOMEBREW_PREFIX:-/opt/homebrew}/opt/nvm/nvm.sh" ]] || (( DRY_RUN )); then
+  if left_out nvm; then :
+  elif [[ -s "${HOMEBREW_PREFIX:-/opt/homebrew}/opt/nvm/nvm.sh" ]] || (( DRY_RUN )); then
     item 'Node' 'newest LTS, through nvm' 'ls -d "$HOME"/.nvm/versions/node/v* >/dev/null 2>&1' -- install_node
     load_node
   else
     warn Node 'skipped: nvm is not installed'
   fi
-  if have pyenv || (( DRY_RUN )); then
+  if left_out pyenv; then :
+  elif have pyenv || (( DRY_RUN )); then
     item "Python $PYENV_PYTHON" 'through pyenv; compiles for a few minutes' '[[ -d "$HOME/.pyenv/versions/$PYENV_PYTHON" ]]' \
       -- pyenv install --skip-existing "$PYENV_PYTHON"
   else
@@ -185,7 +187,7 @@ step_runtimes() {
     item 'Go private modules' 'fetches your own repos directly' '[[ "$(go env GOPRIVATE 2>/dev/null)" == "$GOPRIVATE" && -f "$(go env GOENV)" ]]' \
       -- go env -w "GOPRIVATE=$GOPRIVATE"
   fi
-  if have helm; then
+  if have helm && ! left_out helm; then
     item 'Helm: traefik' 'chart repository' 'says ^traefik helm repo list' \
       -- helm repo add traefik https://traefik.github.io/charts
     item 'Helm: prometheus' 'chart repository' 'says ^prometheus-community helm repo list' \
