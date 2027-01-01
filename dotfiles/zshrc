@@ -223,6 +223,9 @@ fi
 
 export PATH="$HOME/.local/bin:$PATH"
 
+# Other tools put their own node and npm in ~/.local/bin. Keep the nvm ones first.
+[[ -n "$NVM_BIN" ]] && path=("$NVM_BIN" ${path:#$NVM_BIN})
+
 unfunction _path_prepend
 
 # Secrets, personal settings and settings for this Mac only
