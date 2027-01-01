@@ -209,6 +209,8 @@ if [[ -x "$HOMEBREW_PREFIX/Caskroom/miniconda/base/bin/conda" ]]; then
 fi
 
 export VCPKG_ROOT="$HOME/vcpkg"
+# CMake builds on one core unless told otherwise
+export CMAKE_BUILD_PARALLEL_LEVEL="$(sysctl -n hw.ncpu)"
 export EDITOR="nano"
 _path_prepend "$HOME/.zwol"
 
