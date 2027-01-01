@@ -11,7 +11,7 @@
 <text x="36.9" y="149" fill="#8a8a8a" textLength="708.1" xml:space="preserve">your password once. After the first few minutes, everything until then is hands-off.</text>
 <text x="36.9" y="206" fill="#af87ff" textLength="16.9" xml:space="preserve">━━</text>
 <text x="53.7" y="206" fill="#8a8a8a" textLength="236.0" xml:space="preserve">────────────────────────────</text>
-<text x="306.6" y="206" fill="#8a8a8a" textLength="33.7" xml:space="preserve">1/15</text>
+<text x="306.6" y="206" fill="#8a8a8a" textLength="33.7" xml:space="preserve">1/14</text>
 <text x="36.9" y="225" fill="#d6d6e0" textLength="50.6" xml:space="preserve" font-weight="bold">GitHub</text>
 <text x="36.9" y="263" fill="#8a8a8a" textLength="590.1" xml:space="preserve">Each Mac gets its own SSH key. The private half never leaves this Mac.</text>
 <text x="36.9" y="282" fill="#8a8a8a" textLength="590.1" xml:space="preserve">Without it, git uses your GitHub sign-in over HTTPS, which also works.</text>
@@ -20,7 +20,7 @@
 <text x="281.3" y="320" fill="#8a8a8a" textLength="227.6" xml:space="preserve">skipped; git will use HTTPS</text>
 <text x="36.9" y="358" fill="#af87ff" textLength="33.7" xml:space="preserve">━━━━</text>
 <text x="70.6" y="358" fill="#8a8a8a" textLength="219.2" xml:space="preserve">──────────────────────────</text>
-<text x="306.6" y="358" fill="#8a8a8a" textLength="33.7" xml:space="preserve">2/15</text>
+<text x="306.6" y="358" fill="#8a8a8a" textLength="33.7" xml:space="preserve">2/14</text>
 <text x="36.9" y="377" fill="#d6d6e0" textLength="286.6" xml:space="preserve" font-weight="bold">Installers that need your password</text>
 <text x="36.9" y="415" fill="#af87ff" textLength="8.4" xml:space="preserve">…</text>
 <text x="45.3" y="415" fill="#d6d6e0" textLength="236.0" xml:space="preserve"> zulu@17                    </text>
@@ -42,7 +42,7 @@
 <text x="281.3" y="510" fill="#8a8a8a" textLength="151.7" xml:space="preserve">Remote desktop  0s</text>
 <text x="36.9" y="548" fill="#af87ff" textLength="50.6" xml:space="preserve">━━━━━━</text>
 <text x="87.4" y="548" fill="#8a8a8a" textLength="202.3" xml:space="preserve">────────────────────────</text>
-<text x="306.6" y="548" fill="#8a8a8a" textLength="33.7" xml:space="preserve">3/15</text>
+<text x="306.6" y="548" fill="#8a8a8a" textLength="33.7" xml:space="preserve">3/14</text>
 <text x="36.9" y="567" fill="#d6d6e0" textLength="151.7" xml:space="preserve" font-weight="bold">Command-line tools</text>
 <text x="36.9" y="605" fill="#8a8a8a" textLength="8.4" xml:space="preserve">·</text>
 <text x="45.3" y="605" fill="#d6d6e0" textLength="750.3" xml:space="preserve"> 2 already installed                                                                     </text>

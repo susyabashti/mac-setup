@@ -62,6 +62,6 @@ Your old config files are moved to `~/.mac-setup-backups`, and logs are in `~/Li
 
 **Secrets and personal settings.** SSH keys, tokens, sign-ins, private servers and your git name and email are never in the repo. Each Mac gets its own SSH key for GitHub, and the installer asks for your name and email.
 
-**Settings that apps write to.** Zed and VS Code settings are copied once instead of linked, so servers and accounts you add later stay on that Mac.
+**Settings that apps write to.** Zed settings are copied once instead of linked, so servers and accounts you add later stay on that Mac.
 
 **Apps without a Homebrew package.** Those need a manual download.

@@ -155,8 +155,7 @@ elapsed() { if (( $1 < 60 )); then echo "${1}s"; else echo "$(( $1 / 60 ))m $(( 
 
 # run_task <label> <detail> <command>...
 # Runs the command with a spinner and its latest output, and keeps the full
-# output in TASK_LOG. COMPACT=1 leaves out the line for a success.
-COMPACT=0
+# output in TASK_LOG.
 run_task() {
   local label=$1 detail=$2 start=$SECONDS rc i=0 status='' width room; shift 2
   TASK_LOG="$LOG_DIR/$(printf '%s' "$label" | tr -c 'A-Za-z0-9._@+-' '-').log"
@@ -195,7 +194,7 @@ run_task_tty() {
 
 finish_task() { # rc label detail seconds
   if (( $1 == 0 )); then
-    (( COMPACT )) || ok "$2" "$3" "$(elapsed "$4")"
+    ok "$2" "$3" "$(elapsed "$4")"
   else
     fail "$2" "$(last_line "$TASK_LOG")"
   fi

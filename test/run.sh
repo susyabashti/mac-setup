@@ -1,6 +1,6 @@
 #!/bin/bash
 # Runs install.sh against a pretend Mac: a temporary home folder and stand-ins
-# for brew, mas, code, defaults and the rest. Installs nothing.
+# for brew, mas, defaults and the rest. Installs nothing.
 #
 #   test/run.sh            run the tests
 #   test/run.sh --shell    print the settings for trying the pretend Mac by hand
@@ -25,20 +25,17 @@ case "$1" in
     name=${3##*/}
     if [[ " ${FAKE_FAIL:-} " == *" $name "* ]]; then echo "Error: $name: the download failed (404)" >&2; exit 1; fi
     echo "$name" >>"$FAKE/state/${2#--}"
-    [[ "$name" == visual-studio-code ]] && name=code
     [[ "$name" == rust ]] && name=cargo
     [[ "$name" == nvm ]] && cp "$FAKE/avail/nvm.sh" "$FAKE/prefix/opt/nvm/nvm.sh"
     [[ -f "$FAKE/avail/$name" ]] && cp "$FAKE/avail/$name" "$FAKE/bin/$name"
     exit 0 ;;
 esac
 STUB
-for tool in gh gum code mas uv cargo go helm pyenv; do
+for tool in gh gum mas uv cargo go helm pyenv; do
   stub "avail/$tool" <<'STUB'
 #!/bin/bash
 me=$(basename "$0"); echo "$me $*" >>"$FAKE/state/calls"
 case "$me $1" in
-  'code --list-extensions') cat "$FAKE/state/ext" 2>/dev/null ;;
-  'code --install-extension') echo "$2" >>"$FAKE/state/ext" ;;
   'uv tool') if [[ "$2" == install ]]; then echo "$3 v1.0" >>"$FAKE/state/uv"; else cat "$FAKE/state/uv" 2>/dev/null; fi ;;
   'mas install') echo "$2" >>"$FAKE/state/mas" ;;
   'go install') p=${2%@latest}; [[ "$p" =~ /v[0-9]+$ ]] && p=${p%/*}; mkdir -p "$HOME/go/bin"; touch "$HOME/go/bin/${p##*/}"; chmod +x "$HOME/go/bin/${p##*/}" ;;
@@ -105,7 +102,7 @@ equals() { [[ "$1" == "$2" ]]; }
 setup() { "$ROOT/install.sh" "$@" >"$FAKE/out" 2>&1 </dev/null; }
 called() { grep -Fq -- "$1" "$FAKE/state/calls"; }
 listed() { grep -hcE "^$1 " "$ROOT"/packages/*.Brewfile | paste -sd+ - | bc; }
-changes() { grep -cE '^(brew (install|tap|trust)|mas install|go install|npm install|cargo install|uv tool install|git clone|nvm install|pyenv install|helm repo add|code --install)' "$FAKE/state/calls"; }
+changes() { grep -cE '^(brew (install|tap|trust)|mas install|go install|npm install|cargo install|uv tool install|git clone|nvm install|pyenv install|helm repo add)' "$FAKE/state/calls"; }
 
 echo 'A dry run'
 before=$(find "$HOME" | sort)
@@ -122,7 +119,6 @@ check 'reports the failure in its exit code' equals "$rc" 1
 check 'names what failed' grep -Eq '✗ figma +Developer apps' "$FAKE/out"
 check 'installs every other cask' equals "$(wc -l <"$FAKE/state/cask" | tr -d ' ')" "$(( $(listed cask) - 1 ))"
 check 'installs every formula' equals "$(sort -u "$FAKE/state/formula" | grep -vc '^mas$')" "$(listed brew)"
-check 'installs every VS Code extension' equals "$(wc -l <"$FAKE/state/ext" | tr -d ' ')" "$(listed vscode)"
 check 'installs every App Store app' equals "$(wc -l <"$FAKE/state/mas" | tr -d ' ')" "$(listed mas)"
 check 'installs every Go tool' equals "$(find "$HOME/go/bin" -type f | wc -l | tr -d ' ')" "$(listed go)"
 check 'installs the npm tools' equals "$(wc -l <"$FAKE/state/npm" | tr -d ' ')" "$(listed npm)"

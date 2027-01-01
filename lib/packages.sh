@@ -5,7 +5,7 @@
 # parse_entry <Brewfile line>   Sets P_TYPE, P_NAME, P_SHORT, P_DESC, P_APP, P_ID,
 # P_SOURCE and P_TRUST. Returns 1 for blank lines and comments.
 parse_entry() {
-  local re='^(tap|brew|cask|mas|vscode|go|uv|npm|cargo)[[:space:]]+"([^"]+)"(.*)$' rest options
+  local re='^(tap|brew|cask|mas|go|uv|npm|cargo)[[:space:]]+"([^"]+)"(.*)$' rest options
   [[ "$1" =~ $re ]] || return 1
   P_TYPE=${BASH_REMATCH[1]} P_NAME=${BASH_REMATCH[2]} rest=${BASH_REMATCH[3]}
   P_DESC='' P_APP='' P_ID='' P_SOURCE='' P_TRUST=0
@@ -27,16 +27,15 @@ parse_entry() {
 }
 
 list_file() { echo "$ROOT/packages/$1.Brewfile"; }
-entries()   { grep -E '^(brew|cask|mas|vscode|go|uv|npm|cargo) ' "$(list_file "$1")"; }
+entries()   { grep -E '^(brew|cask|mas|go|uv|npm|cargo) ' "$(list_file "$1")"; }
 
 # One look at what is installed, instead of asking Homebrew about each package.
 snapshot() {
-  HAVE_BREW='' HAVE_CASK='' HAVE_CODE='' HAVE_UV='' HAVE_NPM=''
+  HAVE_BREW='' HAVE_CASK='' HAVE_UV='' HAVE_NPM=''
   if have brew; then
     HAVE_BREW=$(brew list --formula -1 2>/dev/null)
     HAVE_CASK=$(brew list --cask -1 2>/dev/null)
   fi
-  have code && HAVE_CODE=$(code --list-extensions 2>/dev/null | tr '[:upper:]' '[:lower:]')
   have uv && HAVE_UV=$(uv tool list 2>/dev/null | awk '/^[^-]/ {print $1}')
   load_node && HAVE_NPM=$(npm ls -g --depth=0 --parseable 2>/dev/null | sed 's#.*/node_modules/##')
   return 0
@@ -59,7 +58,6 @@ is_installed() {
     brew) has_line "$HAVE_BREW" "$P_SHORT" ;;
     cask) has_line "$HAVE_CASK" "$P_SHORT" || cask_installed_another_way ;;
     mas) [[ -d "$APPS_DIR/$P_APP" ]] ;;
-    vscode) has_line "$HAVE_CODE" "$(printf '%s' "$P_NAME" | tr '[:upper:]' '[:lower:]')" ;;
     go) [[ -x "$HOME/go/bin/$P_SHORT" ]] ;;
     uv) has_line "$HAVE_UV" "$P_NAME" ;;
     npm) has_line "$HAVE_NPM" "$P_NAME" || [[ -d "$HOME/.local/lib/node_modules/$P_NAME" ]] ||
@@ -74,7 +72,6 @@ entry_command() {
     brew) P_CMD=(brew install --formula "$P_NAME") ;;
     cask) P_CMD=(brew install --cask "$P_NAME") ;;
     mas) P_CMD=(mas install "$P_ID") ;;
-    vscode) P_CMD=(code --install-extension "$P_NAME" --force) ;;
     go) P_CMD=(go install "$P_NAME@latest") ;;
     uv) P_CMD=(uv tool install "$P_NAME") ;;
     npm) P_CMD=(npm install --global "$P_NAME") ;;
@@ -130,7 +127,6 @@ missing_tool() {
   case "$1" in
     brew|cask) have brew || echo Homebrew ;;
     mas) have mas || echo mas ;;
-    vscode) have code || echo 'VS Code' ;;
     go) have go || echo Go ;;
     uv) have uv || echo uv ;;
     npm) have npm || echo Node ;;
@@ -140,7 +136,7 @@ missing_tool() {
 
 FAILED=()   # "list<TAB>entry"
 install_list() { # install_list <list> [tty]
-  local entry list=$1 mode=${2:-} total=0 present=0 done_count=0 tool todo=()
+  local entry list=$1 mode=${2:-} total=0 present=0 tool todo=()
   while IFS= read -r entry; do
     parse_entry "$entry" || continue
     is_excluded "$entry" && continue
@@ -149,7 +145,6 @@ install_list() { # install_list <list> [tty]
   total=${#todo[@]}
   (( present )) && skip "$present already installed"
   (( total )) || return 0
-  [[ "$list" == vscode ]] && COMPACT=1
 
   for entry in "${todo[@]}"; do
     parse_entry "$entry"; entry_command
@@ -164,14 +159,11 @@ install_list() { # install_list <list> [tty]
       continue
     fi
     if install_entry "$entry" "$mode"; then
-      done_count=$(( done_count + 1 ))
       N_INSTALLED=$(( N_INSTALLED + 1 ))
     else
       FAILED+=("$list"$'\t'"$entry")
     fi
   done
-  if (( COMPACT && ! DRY_RUN )); then ok "$done_count installed"; fi
-  COMPACT=0
   hash -r
   return 0
 }
